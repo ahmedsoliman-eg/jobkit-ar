@@ -9,13 +9,13 @@ button{background:#1f5fbf;color:#fff;border:0;cursor:pointer;font-weight:700;mar
 table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #dde;padding:6px 8px;text-align:center}th{background:#eef}
 footer{text-align:center;color:#667;padding:24px 12px;font-size:.9rem}.note{color:#667;font-size:.9rem}.cta{background:#fff8e1;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin:16px 0}
 @media print{header,nav,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}pre{white-space:pre-wrap;background:#f0f4fa;border-radius:10px;padding:12px;font-family:inherit;direction:ltr;text-align:left}pre.ar{direction:rtl;text-align:right}.kw{display:inline-block;background:#fde8e8;border-radius:8px;padding:2px 10px;margin:3px}.kw.ok{background:#e3f6e8}details{background:#fff;border-radius:12px;padding:10px 14px;margin:8px 0;box-shadow:0 1px 4px #0001}summary{cursor:pointer;font-weight:700}</style></head><body><header><a href="index.html">وظيفتك تبدأ من هنا</a></header><nav><a href="career.html">وظيفتك المناسبة</a><a href="index.html">الرئيسية</a><a href="ats.html">سيرتك تنفع؟</a><a href="cv-templates.html">نماذج سيرة ذاتية</a><a href="cover-letter.html">خطاب التقديم</a><a href="interview.html">أسئلة المقابلة</a><a href="courses.html">كورسات مجانية</a><a href="jobs.html">مواقع الوظائف</a><a href="linkedin.html">تحسين LinkedIn</a><a href="salary.html">دليل المرتبات</a></nav><main><h1>سيرتك تنفع؟</h1><p>فحص توافق السيرة مع معايير أنظمة ATS، مع تعديلات مقترحة محددة.</p>
-<div class="card"><label>ارفع سيرتك (PDF أو Word .docx) أو الصق النص تحت</label>
+<div class="card"><label>ارفع سيرتك PDF أو Word (.docx)</label>
 <input type="file" id="f" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
 <div class="note" id="fs">الملف بيتقرأ على جهازك بس ومبيترفعش لأي سيرفر.</div>
 <div class="res" id="rd" style="display:none"></div>
-<label>نص سيرتك الذاتية (عربي أو إنجليزي)</label><textarea id="cv" style="min-height:220px"></textarea>
+<div id="cvw" style="display:none"><label>النص اللي اتقرا من الملف، راجعه وعدّل أي حاجة اتقرت غلط وبعدين اضغط افحص</label><textarea id="cv" style="min-height:220px"></textarea></div>
 <label>نص إعلان الوظيفة (اختياري، للمقارنة بالكلمات المفتاحية)</label><textarea id="jd" style="min-height:110px"></textarea>
-<button type="button" onclick="run()">افحص</button><div class="res" id="o">ارفع سيرتك أو الصق النص واضغط افحص.</div></div>
+<button type="button" onclick="run()">افحص</button><div class="res" id="o">ارفع سيرتك الأول وهيظهر الفحص هنا.</div></div>
 <p class="note">الفحص بيدّيك مؤشر وتعديلات مقترحة لتحسين سيرتك، وبيتم كله على جهازك. راجع النتيجة بنفسك أو مع حد، والإملاء هنا من قائمة أخطاء شائعة محدودة.</p>
 <div class="cta noprint">خدمة كتابة السيرة الذاتية بـ 50 جنيه. <a href="https://www.linkedin.com/in/ahmed-soliman-b5bb001a0">تواصل معايا على لينكدإن</a> لطلب الخدمة. وللبداية: <a href="https://soliman575.gumroad.com/l/freelance-start-ar">دليل ابدأ فريلانس</a> و<a href="https://soliman575.gumroad.com/l/prompts-100-ar">١٠٠ أمر ChatGPT للشغل والدراسة</a>.</div></main><footer>الأدوات بتشتغل على جهازك ومفيش نص بيتبعت لأي مكان. الأدوات إرشادية ومش بتضمن قبول.</footer><script>const $=i=>document.getElementById(i);
 const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
@@ -27,7 +27,7 @@ const artypos={'اللى':'الذي/التي (أو "اللي" عامية، ال�
 const verbsEn='achieved managed led built created developed designed launched improved increased reduced delivered implemented organized trained coordinated analyzed optimized negotiated established supervised automated generated resolved streamlined planned executed produced sold maintained supported wrote handled prepared'.split(' ');
 const verbsAr='قدت أدرت اديرت طورت صممت أنشأت انشأت حسنت زودت خفضت نفذت نظمت دربت حللت أطلقت اطلقت حققت بنيت أعددت اعددت أشرفت اشرفت باعت ساهمت وفرت رفعت قمت'.split(' ').map(norm);
 const secs={contact:{n:'بيانات التواصل',re:/contact|email|phone|بيانات التواصل|التواصل|للتواصل/i},summary:{n:'ملخص مهني',re:/summary|profile|objective|about me|نبذه|ملخص|الهدف الوظيفي|نبذة/i},exp:{n:'الخبرات',re:/experience|employment|work history|الخبرات|الخبره|الخبرة|خبرات|الخبرات العملية|الخبرات العمليه/i},edu:{n:'التعليم',re:/education|academic|degree|التعليم|المؤهل|المؤهلات|الدراسه|الدراسة/i},skills:{n:'المهارات',re:/skills|competenc|المهارات|مهارات|القدرات/i}};
-function run(){const cvt=$('cv').value,jdt=$('jd').value.trim();if(!cvt.trim()){$('o').textContent='الصق نص السيرة الأول.';return}
+function run(){const cvt=$('cv').value,jdt=$('jd').value.trim();if(!cvt.trim()){$('o').textContent='ارفع سيرتك PDF أو Word الأول.';return}
 let score=100;const fixes=[],good=[],notes=[];const pen=(n,m)=>{score-=n;fixes.push(m)};
 const words=(cvt.match(/[A-Za-z\u0600-\u06FF0-9]+/g)||[]);const wc=words.length;
 const hasAr=/[\u0600-\u06FF]/.test(cvt);
@@ -247,7 +247,7 @@ try{const buf=await f.arrayBuffer();const n=f.name.toLowerCase();let res,kind;
 if(n.endsWith('.pdf')||f.type==='application/pdf'){kind='pdf';res=await readPdf(buf)}
 else if(n.endsWith('.docx')){kind='docx';res=await readDocx(buf)}
 else{st.textContent='النوع مش مدعوم. ارفع PDF أو Word بصيغة .docx (ملفات .doc القديمة احفظها docx الأول).';return}
-$('cv').value=res.text.replace(/\n{3,}/g,'\n\n').trim();rd.innerHTML=rdReport(kind,res);rd.style.display='block';st.textContent='تمت قراءة الملف: '+esc(f.name)+'. راجع النص تحت وصحّح لو في حاجة اتقرت غلط.';
+$('cvw').style.display='block';$('cv').value=res.text.replace(/\n{3,}/g,'\n\n').trim();rd.innerHTML=rdReport(kind,res);rd.style.display='block';st.textContent='تمت قراءة الملف: '+esc(f.name)+'. راجع النص تحت وصحّح لو في حاجة اتقرت غلط.';
 if($('cv').value.length>20)run();}catch(err){st.textContent='معرفتش أقرأ الملف ('+(err&&err.message?err.message:'خطأ')+'). جرّب ملف تاني أو الصق النص يدويًا.'}}
 document.addEventListener('DOMContentLoaded',()=>{const el=$('f');if(el)el.addEventListener('change',onFile)});
 </script></body></html>
